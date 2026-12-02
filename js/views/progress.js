@@ -84,7 +84,7 @@
           .map(
             (x, i) => `
         <li class="hb-row" style="--hc: var(--c-${x.habit.color}); --i:${i}">
-          <span class="habit-tile tile-sm">${ui.icon(x.habit.icon, 'fill')}</span>
+          ${ui.habitTile(x.habit.icon, 'tile-sm')}
           <span class="hb-name">${U.esc(x.habit.name)}</span>
           <span class="hb-track" data-tip="${U.esc(x.habit.name)}|${x.done} de ${x.scheduled} días · ${x.pct}%"><span class="hb-fill" style="--v:${x.pct / 100}"></span></span>
           <span class="hb-val">${x.pct}%</span>

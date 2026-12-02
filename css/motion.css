@@ -436,7 +436,7 @@ video.intro-video::-webkit-media-controls-overlay-play-button {
   }
   dialog.is-open .icon-grid .icon-opt { animation: none !important; }
   .icon-grid { max-height: none; overflow: visible; }
-  .icon-opt { transition: background-color 0.15s, color 0.15s; }
+  .icon-opt { transition: transform 0.3s var(--ease-spring), box-shadow 0.18s; }
   .dlg-body, .sheet-body { -webkit-overflow-scrolling: touch; }
 }
 @keyframes rise-lite { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }

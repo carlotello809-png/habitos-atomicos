@@ -172,6 +172,19 @@
     'star', 'paw-print', 'sparkle', 'fire',
   ];
 
+  /** Nombre de cada ícono (lectores de pantalla y descripciones). */
+  HA.HABIT_ICON_LABELS = {
+    'book-open-text': 'Leer', barbell: 'Pesas', drop: 'Agua', 'moon-stars': 'Noche', 'flower-lotus': 'Meditar',
+    'person-simple-run': 'Correr', 'person-simple-walk': 'Caminar', bicycle: 'Bicicleta', heartbeat: 'Salud',
+    brain: 'Mente', 'pencil-simple-line': 'Escribir', notebook: 'Diario', carrot: 'Comer sano', 'bowl-food': 'Comida',
+    coffee: 'Café', sun: 'Mañana', bed: 'Dormir', pill: 'Medicina', tooth: 'Dientes', 'device-mobile-slash': 'Sin teléfono',
+    'music-notes': 'Música', guitar: 'Guitarra', code: 'Programar', translate: 'Idiomas', 'piggy-bank': 'Ahorrar',
+    wallet: 'Finanzas', broom: 'Limpiar', plant: 'Plantas', leaf: 'Naturaleza', 'hands-praying': 'Orar',
+    smiley: 'Ánimo', alarm: 'Despertar', timer: 'Tiempo', 'graduation-cap': 'Estudiar', briefcase: 'Trabajo',
+    'paint-brush': 'Pintar', camera: 'Fotografía', 'cigarette-slash': 'No fumar', shower: 'Ducha', heart: 'Amor',
+    lightning: 'Energía', target: 'Meta', star: 'Estrella', 'paw-print': 'Mascota', sparkle: 'Brillo', fire: 'Fuego',
+  };
+
   HA.QUOTES = [
     'Cada check es un voto por la persona que quieres ser.',
     'Tus metas marcan el rumbo; tus sistemas deciden hasta dónde llegas.',

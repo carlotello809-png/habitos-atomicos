@@ -27,7 +27,7 @@
       .map(
         (h, i) => `
       <li class="manage-row${h.archived ? ' is-archived' : ''}" data-hid="${h.id}" style="--hc: var(--c-${h.color})">
-        <span class="habit-tile tile-sm">${ui.icon(h.icon, 'fill')}</span>
+        ${ui.habitTile(h.icon, 'tile-sm')}
         <span class="manage-name">${U.esc(h.name)}${h.archived ? ' <em>archivado</em>' : ''}</span>
         <span class="manage-actions">
           <button type="button" class="icon-btn xs" data-act="up" aria-label="Subir ${U.esc(h.name)}" ${i === 0 ? 'disabled' : ''}>${ui.icon('arrow-up', 'bold')}</button>

@@ -30,7 +30,7 @@
     add: 0.45,
     remove: 0.46,
     goal: 0.55,
-    perfect: 0.6,
+    perfect: 0.5,
     theme: 0.34,
     voice: 1,
   };

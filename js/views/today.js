@@ -45,7 +45,7 @@
     return `
       <article class="habit-card reveal${done ? ' is-done' : ''}${warn ? ' is-warn' : ''}${opts.rest ? ' is-rest' : ''}" data-hid="${h.id}" style="--hc: var(--c-${h.color})">
         <button type="button" class="habit-toggle" data-act="toggle" aria-pressed="${done}" aria-label="${name}: ${done ? 'cumplido, toca para desmarcar' : 'pendiente, toca para marcar'}" ${opts.future ? 'disabled' : ''}></button>
-        <span class="habit-tile">${ui.icon(h.icon, 'fill')}</span>
+        ${ui.habitTile(h.icon)}
         <div class="habit-main">
           <div class="habit-title">
             <h3>${name}</h3>
@@ -153,7 +153,7 @@
           .map(
             ({ h, s, b }) => `
         <li><button type="button" class="streak-row" data-act="streak" data-hid="${h.id}" style="--hc: var(--c-${h.color})" aria-label="${U.esc(h.name)}: racha de ${U.fmt.plural(s, 'día', 'días')}, mejor ${b}">
-          <span class="habit-tile tile-sm">${ui.icon(h.icon, 'fill')}</span>
+          ${ui.habitTile(h.icon, 'tile-sm')}
           <span class="streak-name"><span>${U.esc(h.name)}</span><small>Mejor: ${b}</small></span>
           <span class="streak-val${s ? ' is-hot' : ''}">${ui.icon('flame', 'fill')}${s}</span>
         </button></li>`

@@ -32,6 +32,10 @@
   };
 
   /* ---------- período ---------- */
+  /** Ícono pequeño del hábito para el papel (o el punto de color si no hay imagen). */
+  const rpIcon = (h) =>
+    ui.hasHabitImg(h.icon) ? `<img class="rp-ico" src="${ui.habitSrc(h.icon)}" alt="">` : '<span class="rp-dot"></span>';
+
   function cursor() {
     const st = state();
     if (!st.report) st.report = {};
@@ -119,7 +123,7 @@
             return `<td class="${w === 0 ? 'wk' : ''}">${c}</td>`;
           })
           .join('');
-        return `<tr style="--hc: var(--c-${h.color})"><th scope="row"><span class="rp-dot"></span>${U.esc(h.name)}</th>${cells}<td class="num">${r.done}/${r.scheduled}</td><td class="num strong">${r.scheduled ? r.pct + '%' : '—'}</td></tr>`;
+        return `<tr style="--hc: var(--c-${h.color})"><th scope="row">${rpIcon(h)}${U.esc(h.name)}</th>${cells}<td class="num">${r.done}/${r.scheduled}</td><td class="num strong">${r.scheduled ? r.pct + '%' : '—'}</td></tr>`;
       })
       .join('');
     const foot = dates
@@ -152,7 +156,7 @@
           })
           .join('');
         const tot = St.habitRange(h, months.flat());
-        return `<tr style="--hc: var(--c-${h.color})"><th scope="row"><span class="rp-dot"></span>${U.esc(h.name)}</th>${cells}<td class="num strong">${tot.scheduled ? tot.pct + '%' : '—'}</td></tr>`;
+        return `<tr style="--hc: var(--c-${h.color})"><th scope="row">${rpIcon(h)}${U.esc(h.name)}</th>${cells}<td class="num strong">${tot.scheduled ? tot.pct + '%' : '—'}</td></tr>`;
       })
       .join('');
     const totals = months
@@ -178,7 +182,7 @@
     const rows = sum.perHabit
       .map((x) => `
         <tr style="--hc: var(--c-${x.habit.color})">
-          <th scope="row"><span class="rp-dot"></span>${U.esc(x.habit.name)}</th>
+          <th scope="row">${rpIcon(x.habit)}${U.esc(x.habit.name)}</th>
           <td class="num">${x.scheduled}</td>
           <td class="num">${x.done}</td>
           <td class="num">${bestRunIn(x.habit, dates)}</td>
@@ -442,7 +446,7 @@
           <span>Imprimir o guardar PDF</span>
           <span class="btn-orb">${ui.icon('printer', 'bold')}</span>
         </button>
-        <p class="hint">${ui.icon('info')} En el diálogo elige <b>Guardar como PDF</b> para descargarlo. Desactiva “Encabezados y pies de página” para un resultado más limpio.</p>
+        <p class="hint">${ui.icon('info')} <span>En el diálogo elige <b>Guardar como PDF</b> para descargarlo. Desactiva “Encabezados y pies de página” para un resultado más limpio.</span></p>
       </div>`;
   }
 

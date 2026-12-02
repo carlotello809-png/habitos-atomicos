@@ -390,6 +390,16 @@
 
   /* ---------- animaciones distintas al presionar según el elemento ---------- */
   const FX = {
+    swap: {
+      k: [
+        { transform: 'scale(0.55) rotate(-18deg)', opacity: 0.2, filter: 'blur(3px)' },
+        { transform: 'scale(1.14) rotate(5deg)', opacity: 1, filter: 'blur(0)', offset: 0.55 },
+        { transform: 'scale(0.97) rotate(-1deg)', offset: 0.8 },
+        { transform: 'scale(1) rotate(0)', opacity: 1, filter: 'blur(0)' },
+      ],
+      t: 560,
+      e: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    },
     shake: {
       k: [
         { transform: 'translateX(0) rotate(0)' },
@@ -679,8 +689,32 @@
       ${todayBtn}
     </div>`;
 
-  /** Ícono de hábito (con soporte para emoji heredado). */
-  ui.habitIcon = (h, weight) => ui.icon(h.icon, weight || 'fill');
+  /* ---------- íconos de hábito (imágenes 3D en assets/habits) ---------- */
+  let habitSet = null;
+  ui.hasHabitImg = (key) => {
+    if (!habitSet) habitSet = new Set(HA.HABIT_ICONS);
+    return habitSet.has(key);
+  };
+  ui.habitSrc = (key) => `assets/habits/${key}.webp`;
+  /** Imagen del ícono; si el ícono no existe (datos viejos) usa el glifo. */
+  ui.habitImg = (key) =>
+    ui.hasHabitImg(key)
+      ? `<img class="hab-img" src="${ui.habitSrc(key)}" alt="" width="96" height="96" decoding="async" draggable="false">`
+      : ui.icon(key || 'sparkle', 'fill');
+  /** Cuadro del ícono con su tamaño (tile-sm, tile-lg, tile-xl…). */
+  ui.habitTile = (key, cls, style) =>
+    `<span class="habit-tile${cls ? ' ' + cls : ''}${ui.hasHabitImg(key) ? ' has-img' : ''}"${style ? ` style="${style}"` : ''}>${ui.habitImg(key)}</span>`;
+  ui.habitIcon = (h) => ui.habitImg(h.icon);
+  /** Precarga los íconos en segundo plano para que el selector abra sin parpadeos. */
+  ui.warmHabitIcons = () => {
+    const run = () => HA.HABIT_ICONS.forEach((k) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = ui.habitSrc(k);
+    });
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 4000 });
+    else setTimeout(run, 1500);
+  };
 
   ui.emptyState = ({ icon = 'sparkle', title, text, action = '' }) => `
     <div class="empty">

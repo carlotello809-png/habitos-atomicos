@@ -32,7 +32,7 @@
       : { name: presetName || '', icon: 'sparkle', color: freeColor == null ? S.habits(true).length % 8 : freeColor, days: PRESETS.all.slice(), identity: '', cue: '', mini: '' };
 
     const icons = HA.HABIT_ICONS.map(
-      (n) => `<button type="button" class="icon-opt${n === st.icon ? ' is-active' : ''}" data-icon="${n}" aria-pressed="${n === st.icon}" aria-label="${n}">${ui.icon(n, 'fill')}</button>`
+      (n) => `<button type="button" class="icon-opt${n === st.icon ? ' is-active' : ''}" data-icon="${n}" aria-pressed="${n === st.icon}" aria-label="${U.esc(HA.HABIT_ICON_LABELS[n] || n)}">${ui.habitImg(n)}</button>`
     ).join('');
     const swatches = HA.HABIT_COLORS.map(
       (label, i) => `<button type="button" class="swatch${i === st.color ? ' is-active' : ''}" data-color="${i}" style="--sw: var(--c-${i})" aria-pressed="${i === st.color}" aria-label="Color ${label}"></button>`
@@ -44,7 +44,7 @@
     const html = `
       <form class="dlg-panel editor" novalidate>
         <header class="dlg-head">
-          <span class="habit-tile tile-lg editor-preview" style="--hc: var(--c-${st.color})">${ui.icon(st.icon, 'fill')}</span>
+          ${ui.habitTile(st.icon, 'tile-lg editor-preview', `--hc: var(--c-${st.color})`)}
           <div class="dlg-titles">
             <p class="eyebrow">${isNew ? 'Nuevo hábito' : 'Editar hábito'}</p>
             <h2 id="modalTitle">${isNew ? 'Diseña un hábito' : 'Ajusta tu hábito'}</h2>
@@ -124,8 +124,9 @@
           b.classList.toggle('is-active', b === ic);
           b.setAttribute('aria-pressed', b === ic);
         });
-        preview.innerHTML = ui.icon(st.icon, 'fill');
-        bump(preview);
+        preview.innerHTML = ui.habitImg(st.icon);
+        preview.classList.toggle('has-img', ui.hasHabitImg(st.icon));
+        ui.fx(preview, 'swap');
         HA.sound.tap();
         return;
       }
@@ -300,7 +301,7 @@
     const html = `
       <div class="dlg-panel sheet-panel" style="--hc: var(--c-${h.color})">
         <header class="sheet-head">
-          <span class="habit-tile tile-xl">${ui.icon(h.icon, 'fill')}</span>
+          ${ui.habitTile(h.icon, 'tile-xl')}
           <div class="dlg-titles">
             <p class="eyebrow">${h.archived ? 'Hábito archivado' : 'Hábito'}</p>
             <h2 id="sheetTitle">${U.esc(h.name)}</h2>

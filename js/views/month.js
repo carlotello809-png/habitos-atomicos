@@ -38,7 +38,7 @@
     const streak = St.currentStreak(h);
     return `
       <button type="button" class="mname" data-act="detail" aria-label="Ver ${U.esc(h.name)}">
-        <span class="habit-tile tile-sm">${ui.icon(h.icon, 'fill')}</span>
+        ${ui.habitTile(h.icon, 'tile-sm')}
         <span class="mname-text">${U.esc(h.name)}</span>
       </button>
       ${dates.map((d, i) => cell(h, d, i, t)).join('')}
