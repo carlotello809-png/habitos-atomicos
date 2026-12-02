@@ -451,3 +451,86 @@ body:has(dialog[open]) .view-root *, body:has(dialog[open]) .orb { animation-pla
   .brand-word { transition: opacity 0.25s var(--ease-out); }
   .chrome.has-title .brand-word { opacity: 0; }
 }
+
+/* ==========================================================================
+   Instalar como app
+   ========================================================================== */
+.install-btn i { color: var(--accent-text); }
+.install-btn::after {
+  content: ""; position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--danger); box-shadow: 0 0 0 2px var(--surface);
+  animation: install-dot 2.4s var(--ease-in-out) infinite;
+}
+@keyframes install-dot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.is-standalone .install-btn, .is-standalone [data-install-open] { display: none !important; }
+
+/* Aviso flotante */
+.install-banner {
+  position: fixed; z-index: var(--z-toast); left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  width: min(440px, calc(100vw - 20px));
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
+  padding: 10px 8px 10px 10px; border-radius: 22px;
+  background: var(--toast-bg); color: var(--toast-ink);
+  -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px);
+  box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px var(--sep);
+  opacity: 0; transform: translate(-50%, 30px) scale(0.96); filter: blur(8px);
+  transition: opacity 0.35s var(--ease-out), transform 0.6s var(--ease-spring), filter 0.35s var(--ease-out);
+}
+.install-banner.is-in { opacity: 1; transform: translate(-50%, 0); filter: none; }
+.install-banner.is-out { opacity: 0; transform: translate(-50%, 20px) scale(0.97); filter: blur(6px); transition-duration: 0.25s; transition-timing-function: var(--ease-out); }
+.ib-icon { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25), inset 0 0 0 0.5px var(--sep); }
+.install-banner.is-in .ib-icon { animation: icon-pop 0.7s var(--ease-spring) 0.15s backwards; }
+.ib-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ib-text strong { font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.ib-text span { font-size: 13px; color: color-mix(in oklab, var(--toast-ink) 65%, transparent); line-height: 1.3; }
+@media (max-width: 1023px) {
+  .install-banner { bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+
+/* Panel con los pasos */
+.install-icon { width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.3), inset 0 0 0 0.5px var(--sep); flex-shrink: 0; }
+dialog.is-open .install-icon { animation: icon-pop 0.7s var(--ease-spring) 0.1s backwards; }
+.install-lede { font-size: 15px; color: var(--ink-2); margin: 6px 0 14px; text-align: center; }
+.install-note { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--ink-2); background: var(--fill); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.install-steps { display: flex; flex-direction: column; gap: 8px; counter-reset: none; margin-bottom: 6px; }
+.install-steps li {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 16px; background: var(--surface-2);
+}
+:root[data-theme="dark"] .install-steps li { background: #2c2c2e; }
+dialog.is-open .install-steps li { animation: rise-lite 0.55s var(--ease-out) calc(var(--i) * 110ms + 250ms) backwards; }
+.install-num {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-rounded); font-weight: 800; font-size: 13px; color: #fff; background: var(--accent);
+}
+.install-step-icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 20px; color: var(--tint); background: var(--surface); box-shadow: inset 0 0 0 0.5px var(--sep); }
+:root[data-theme="dark"] .install-step-icon { background: #3a3a3c; }
+dialog.is-open .install-steps li .install-step-icon { animation: icon-pop 0.6s var(--ease-spring) calc(var(--i) * 110ms + 420ms) backwards; }
+.install-step-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.install-step-text b { font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.install-step-text small { font-size: 13.5px; color: var(--ink-3); line-height: 1.35; }
+.install-step-text small b { font-size: inherit; text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+.install-ok { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--accent-text); }
+
+/* Mini pantalla de inicio: el ícono cae en su lugar */
+.hs { display: grid; place-items: center; margin: 4px 0 6px; }
+.hs-phone {
+  width: 172px; padding: 18px 14px 22px; border-radius: 30px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 30%, #a9c6ff), color-mix(in oklab, var(--c-6) 45%, #ffd6e8));
+  box-shadow: inset 0 0 0 5px rgba(0, 0, 0, 0.85), 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+}
+.hs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; }
+.hs-app { aspect-ratio: 1; border-radius: 9px; background: var(--c); opacity: 0.9; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+dialog.is-open .hs-app { animation: icon-pop 0.5s var(--ease-spring) calc(var(--i) * 40ms + 120ms) backwards; }
+.hs-me { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.hs-me img { width: 100%; min-width: 0; max-width: 100%; aspect-ratio: 1; border-radius: 9px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.4); }
+.hs-me small { font-size: 7.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+dialog.is-open .hs-me { animation: drop-in 0.9s var(--ease-spring) 0.55s backwards; }
+@keyframes drop-in {
+  0% { opacity: 0; transform: translateY(-70px) scale(1.6); filter: blur(6px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Abierta como app: respeta la barra de estado y la barra inferior del iPhone */
+.is-standalone .page { padding-top: calc(var(--chrome-h) + env(safe-area-inset-top) + 28px); }

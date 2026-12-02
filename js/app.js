@@ -421,6 +421,7 @@
     start.resolve = null;
     if (done) done();
     HA.sound.voice();
+    if (HA.install) HA.install.maybePrompt();
     setTimeout(() => {
       intro.hidden = true;
       intro.classList.remove('is-leaving', 'has-who');

@@ -1,7 +1,7 @@
 /* Hábitos Atómicos — service worker: funciona sin conexión.
    Red primero para los archivos propios (así siempre ves la versión más nueva),
    caché primero para fuentes e íconos de CDN. */
-const CACHE = 'habitos-atomicos-v2.4.1';
+const CACHE = 'habitos-atomicos-v2.5.1';
 const SHELL = [
   './',
   './index.html',
@@ -21,7 +21,12 @@ const SHELL = [
   './js/views/notes.js',
   './js/views/progress.js',
   './js/views/report.js',
+  './js/install.js',
   './js/app.js',
+  './assets/icon-180.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/icon-maskable-512.png',
   './assets/favicon.svg',
   './assets/sfx/check.mp3',
   './assets/sfx/uncheck.mp3',

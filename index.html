@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hábitos">
 
   <meta property="og:type" content="website">
@@ -30,9 +30,9 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 
-  <link rel="stylesheet" href="css/app.css?v=241">
-  <link rel="stylesheet" href="css/report.css?v=241">
-  <link rel="stylesheet" href="css/motion.css?v=241">
+  <link rel="stylesheet" href="css/app.css?v=251">
+  <link rel="stylesheet" href="css/report.css?v=251">
+  <link rel="stylesheet" href="css/motion.css?v=251">
 
   <script>
     /* Aplica el tema antes del primer pintado para evitar parpadeos */
@@ -90,6 +90,9 @@
       <button class="icon-btn" id="btnTheme" type="button" aria-label="Cambiar tema" data-tip="Tema claro u oscuro">
         <i class="ph ph-circle-half" aria-hidden="true"></i>
       </button>
+      <button class="icon-btn install-btn" id="btnInstall" type="button" data-install-open aria-label="Instalar la app" data-tip="Instalar app|En tu pantalla de inicio">
+        <i class="ph ph-download-simple" aria-hidden="true"></i>
+      </button>
       <button class="icon-btn" id="btnProfile" type="button" aria-label="Cambiar de persona" data-tip="Cambiar de persona">
         <span class="avatar-mini" id="avatarMini"></span>
       </button>
@@ -138,6 +141,7 @@
         <div class="who-grid" id="whoGrid"></div>
         <div class="who-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="whoManage"><i class="ph ph-pencil-simple" aria-hidden="true"></i> <span>Administrar</span></button>
+          <button type="button" class="btn btn-primary btn-sm" data-install-open><i class="ph-bold ph-download-simple" aria-hidden="true"></i> <span>Instalar app</span></button>
         </div>
       </section>
 
@@ -180,20 +184,21 @@
     </defs>
   </svg>
 
-  <script src="js/core.js?v=241"></script>
-  <script src="js/store.js?v=241"></script>
-  <script src="js/stats.js?v=241"></script>
-  <script src="js/sound.js?v=241"></script>
-  <script src="js/ui.js?v=241"></script>
-  <script src="js/atom.js?v=241"></script>
-  <script src="js/editor.js?v=241"></script>
-  <script src="js/settings.js?v=241"></script>
-  <script src="js/views/today.js?v=241"></script>
-  <script src="js/views/month.js?v=241"></script>
-  <script src="js/views/goals.js?v=241"></script>
-  <script src="js/views/notes.js?v=241"></script>
-  <script src="js/views/progress.js?v=241"></script>
-  <script src="js/views/report.js?v=241"></script>
-  <script src="js/app.js?v=241"></script>
+  <script src="js/core.js?v=251"></script>
+  <script src="js/store.js?v=251"></script>
+  <script src="js/stats.js?v=251"></script>
+  <script src="js/sound.js?v=251"></script>
+  <script src="js/ui.js?v=251"></script>
+  <script src="js/atom.js?v=251"></script>
+  <script src="js/editor.js?v=251"></script>
+  <script src="js/settings.js?v=251"></script>
+  <script src="js/views/today.js?v=251"></script>
+  <script src="js/views/month.js?v=251"></script>
+  <script src="js/views/goals.js?v=251"></script>
+  <script src="js/views/notes.js?v=251"></script>
+  <script src="js/views/progress.js?v=251"></script>
+  <script src="js/views/report.js?v=251"></script>
+  <script src="js/install.js?v=251"></script>
+  <script src="js/app.js?v=251"></script>
 </body>
 </html>

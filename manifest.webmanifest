@@ -1,18 +1,28 @@
 {
+  "id": "./",
   "name": "Hábitos Atómicos",
   "short_name": "Hábitos",
   "description": "Pequeños cambios, resultados extraordinarios. Seguimiento de hábitos, metas, notas y reportes imprimibles.",
   "lang": "es",
-  "start_url": "./index.html#hoy",
+  "dir": "ltr",
+  "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#f2f2f7",
   "theme_color": "#f2f2f7",
   "orientation": "any",
+  "categories": ["productivity", "lifestyle", "health"],
   "icons": [
-    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Hoy", "short_name": "Hoy", "description": "Marca tus hábitos de hoy", "url": "./?app=1#hoy", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mes", "short_name": "Mes", "description": "Tu matriz del mes", "url": "./?app=1#mes", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Metas", "short_name": "Metas", "description": "Tus metas", "url": "./?app=1#metas", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Reporte", "short_name": "Reporte", "description": "Imprime tu constancia", "url": "./?app=1#reporte", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
   ]
 }

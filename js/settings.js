@@ -102,6 +102,14 @@
           </section>
 
           <section class="sheet-sec">
+            <h3>App en tu teléfono</h3>
+            ${HA.install && HA.install.standalone()
+              ? `<p class="install-ok">${ui.icon('check-circle', 'fill')} Ya la estás usando como app.</p>`
+              : `<p class="muted small">Instálala para abrirla desde tu pantalla de inicio, a pantalla completa y sin conexión.</p>
+                 <button type="button" class="btn btn-primary btn-block" data-install-open><span>Instalar en mi pantalla de inicio</span><span class="btn-orb">${ui.icon('download-simple', 'bold')}</span></button>`}
+          </section>
+
+          <section class="sheet-sec">
             <h3>Tus datos</h3>
             <p class="muted small">Todo se guarda solo en este navegador. Exporta una copia para pasarla a otro dispositivo.</p>
             <div class="data-actions">
